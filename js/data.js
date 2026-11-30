@@ -82,7 +82,7 @@ const futureProjectsData = [
     {
         slug: "sbc",
         title: "Substantional Collection",
-        description: "Substantional Collection — Сюжетный игровой проект, рассказывающий историю детектива, которому удалось повидать то, во что, кажется, никто не поверит. События режима происходят параллельно They are watching you, и задолго до дилогии Wendy's Night",
+        description: "Substantional Collection — Сюжетный игровой проект, рассказывающий историю детектива, которому удалось повидать то, во что, кажется, никто не поверит.",
         statusText: "В планах",
         statusRgb: siteColors.planStatusRgb,
         cardRgb: "125, 135, 203",
