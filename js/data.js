@@ -7,7 +7,7 @@ const projectsData = [
     {
         slug: "they-are-watching-you",
         title: "They are watching you",
-        description: "Здесь должен быть крутой заголовок что режим не кал",
+        description: "Это ведущий проект команды на данный момент.",
         about: "They are watching you - игровой хоррор режим от River Team.",
         genre: "Хоррор",
         version: "В разработке",
