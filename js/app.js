@@ -128,7 +128,7 @@ function galleryHTML(items, title) {
         </div>`;
 }
 
-/* Просмотр картинок на весь экран */
+
 function initLightbox(items) {
     const gallery = document.getElementById("gallery");
     if (!gallery || !items.length) return;
@@ -182,6 +182,81 @@ function initLightbox(items) {
     });
 }
 
+function projectActionsHTML(project) {
+    const download = project.download || {};
+    const hasSteps = project.install?.steps?.length > 0;
+    if (!download.url && !hasSteps) return "";
+
+    return `
+        <div class="project-actions">
+            ${download.url ? `
+            <a class="pill-btn download-btn" href="${download.url}" target="_blank" rel="noopener">
+                <span>${download.label || "Скачать"}</span><span class="arrow">↓</span>
+            </a>` : ""}
+            ${hasSteps ? `
+            <button type="button" class="pill-btn" id="install-open" aria-haspopup="dialog" aria-controls="install-drawer">
+                Как установить
+            </button>` : ""}
+            ${download.url && download.note ? `<span class="download-note">${download.note}</span>` : ""}
+        </div>`;
+}
+
+function initInstallDrawer(project) {
+    const openBtn = document.getElementById("install-open");
+    if (!openBtn) return;
+
+    const download = project.download || {};
+    const drawer = document.createElement("div");
+    drawer.className = "drawer";
+    drawer.id = "install-drawer";
+    drawer.innerHTML = `
+        <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+            <div class="drawer-head">
+                <div>
+                    <h2 id="drawer-title">Как установить</h2>
+                    <p>${project.title}</p>
+                </div>
+                <button type="button" class="drawer-close" aria-label="Закрыть">✕</button>
+            </div>
+            <ol class="install-steps">
+                ${project.install.steps.map(s => `
+                <li><b>${s.title}</b>${s.text ? `<p>${s.text}</p>` : ""}</li>`).join("")}
+            </ol>
+            ${download.url ? `
+            <a class="pill-btn wide download-btn" href="${download.url}" target="_blank" rel="noopener">
+                <span>${download.label || "Скачать"}</span><span class="arrow">↓</span>
+            </a>` : ""}
+        </div>`;
+    document.body.appendChild(drawer);
+
+    const closeBtn = drawer.querySelector(".drawer-close");
+    const open = () => {
+        drawer.classList.add("open");
+        document.documentElement.style.overflow = "hidden";
+        closeBtn.focus({ preventScroll: true });
+    };
+    const close = () => {
+        drawer.classList.remove("open");
+        document.documentElement.style.overflow = "";
+        openBtn.focus({ preventScroll: true });
+    };
+
+    openBtn.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    drawer.addEventListener("click", e => { if (e.target === drawer) close(); });
+    document.addEventListener("keydown", e => {
+        if (!drawer.classList.contains("open")) return;
+        if (e.key === "Escape") close();
+        if (e.key === "Tab") {
+            const items = drawer.querySelectorAll("a[href], button");
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+    });
+}
+
 function renderProjectPage() {
     const root = document.getElementById("project-root");
     if (!root) return;
@@ -222,6 +297,7 @@ function renderProjectPage() {
             <div class="status-badge" style="--status-rgb: ${statusRgb};"><span class="status-dot"></span>${project.statusText}</div>
             <h1>${project.title}</h1>
             <p>${project.description}</p>
+            ${projectActionsHTML(project)}
         </section>
 
         <div class="project-layout">
@@ -260,6 +336,7 @@ function renderProjectPage() {
         </a>` : ""}`;
 
     initLightbox(gallery);
+    initInstallDrawer(project);
 }
 
 const LOADER_MIN_MS = 700;
