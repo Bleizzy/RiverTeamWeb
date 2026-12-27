@@ -34,7 +34,32 @@ const projectsData = [
         statusRgb: siteColors.planStatusRgb,
         cardRgb: "111, 145, 201",
         image: "img/gamemode/emp_main.webp",
-        link: "project.html?p=employee"
+        link: "project.html?p=employee",
+        {
+        slug: "employee",
+        title: "EMPLOYEE",
+        description: "Порт игры от Mr.Fizlex",
+        about: "Порт игры от Mr.Fizlex на движок Minecraft.",
+        genre: "Хоррор / Порт",
+        version: "В разработке",
+        team: ["Nuzhnoe", "Bleizzy", "Sams1k_"],
+        gallery: ["img/gamemode/emp_main.webp"],
+        links: [{ label: "Telegram", url: "https://t.me/riverteam_off" }],
+        statusText: "В разработке, финальный этап",
+        statusRgb: siteColors.planStatusRgb,
+        cardRgb: "111, 145, 201",
+        image: "img/gamemode/emp_main.webp",
+        link: "project.html?p=employee",
+        download: { url: "", label: "Скачать", note: "" },
+
+        install: {
+            steps: [
+                { title: "Установи Minecraft Forge", text: "Нужная версия: 1.12.2" },
+                { title: "Скачай наш мод EMPLOYEE", text: "Помести его в папку .minecraft/mods" },
+                { title: "Запусти игру", text: "Мод все скачает самостоятельно" },
+            ]
+        }
+    }
     }
 ];
 
