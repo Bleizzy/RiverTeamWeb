@@ -38,7 +38,7 @@ const projectsData = [
         cardRgb: "111, 145, 201",
         image: "img/gamemode/emp_main.webp",
         link: "project.html?p=employee",
-        download: { url: "", label: "Скачать", note: "" },
+        download: { url: "https://cdn.discordapp.com/attachments/1578050948176023632/1587203615481663528/Employee.jar?ex=6b34bece&is=6b336d4e&hm=3a676c84387c73d12207d05aa21743f2afa7ba1b2e39cbe374172709acee8566&", label: "Скачать", note: "" },
 
         install: {
             steps: [
