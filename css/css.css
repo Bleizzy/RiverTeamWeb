@@ -731,7 +731,6 @@ img { max-width: 100%; }
     .project-hero h1 { font-size: 84px; }
     .page-head h1 { font-size: 80px; }
 }
-/* Скачивание и инструкция по установке */
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
 button.pill-btn { color: inherit; font-family: inherit; cursor: pointer; }
 .pill-btn.download-btn { background: rgb(var(--accent-rgb)); border-color: rgb(var(--accent-rgb)); font-weight: 600; }
